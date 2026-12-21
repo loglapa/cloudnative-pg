@@ -12,6 +12,10 @@ spec:
     storageClass: ${E2E_DEFAULT_STORAGE_CLASS}
     size: 1Gi
 
+  backup:
+    volumeSnapshot:
+      className: ${E2E_DEFAULT_VOLUMESNAPSHOT_CLASS}
+
   bootstrap:
     initdb:
       database: appSrc
