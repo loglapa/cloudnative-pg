@@ -128,7 +128,7 @@ var _ = Describe("Volumesnapshot reconciler", func() {
 				Annotations: map[string]string{},
 			},
 			Spec: apiv1.ClusterSpec{
-				ImageName: "postgres:18.0",
+				ImageName: "postgres:19.0",
 				Backup: &apiv1.BackupConfiguration{
 					VolumeSnapshot: &apiv1.VolumeSnapshotConfiguration{
 						ClassName: "csi-hostpath-snapclass",
@@ -177,7 +177,7 @@ var _ = Describe("Volumesnapshot reconciler", func() {
 			Status: apiv1.BackupStatus{
 				StartedAt:    ptr.To(startedAt),
 				StoppedAt:    ptr.To(stoppedAt),
-				MajorVersion: 18,
+				MajorVersion: 19,
 			},
 		}
 	})
@@ -417,14 +417,14 @@ var _ = Describe("Volumesnapshot reconciler", func() {
 			Expect(snapshot.Labels).To(HaveKeyWithValue(utils.KubernetesAppManagedByLabelName, utils.ManagerName))
 			Expect(snapshot.Labels).To(HaveKeyWithValue(utils.KubernetesAppLabelName, utils.AppName))
 			Expect(snapshot.Labels).To(HaveKeyWithValue(utils.KubernetesAppInstanceLabelName, cluster.Name))
-			Expect(snapshot.Labels).To(HaveKeyWithValue(utils.KubernetesAppVersionLabelName, "18"))
+			Expect(snapshot.Labels).To(HaveKeyWithValue(utils.KubernetesAppVersionLabelName, "19"))
 			Expect(snapshot.Labels).To(HaveKeyWithValue(utils.KubernetesAppComponentLabelName, utils.DatabaseComponentName))
 			// Backup specific labels
 			Expect(snapshot.Labels).To(HaveKeyWithValue(utils.BackupNameLabelName, backup.Name))
 			Expect(snapshot.Labels).To(HaveKeyWithValue(utils.BackupDateLabelName, time.Now().Format("20060102")))
 			Expect(snapshot.Labels).To(HaveKeyWithValue(utils.BackupMonthLabelName, time.Now().Format("200601")))
 			Expect(snapshot.Labels).To(HaveKeyWithValue(utils.BackupYearLabelName, strconv.Itoa(time.Now().Year())))
-			Expect(snapshot.Labels).To(HaveKeyWithValue(utils.MajorVersionLabelName, "18"))
+			Expect(snapshot.Labels).To(HaveKeyWithValue(utils.MajorVersionLabelName, "19"))
 		}
 	})
 

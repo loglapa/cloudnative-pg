@@ -89,7 +89,7 @@ var _ = Describe("In-place resize of the instance pods", func() {
 			},
 			Spec: apiv1.ClusterSpec{
 				Instances:               2,
-				ImageName:               "postgres:13.11",
+				ImageName:               "postgres:19.0",
 				ResourcesUpdateStrategy: apiv1.ResourcesUpdateStrategyInPlace,
 				Resources: corev1.ResourceRequirements{
 					Requests: corev1.ResourceList{
@@ -103,7 +103,7 @@ var _ = Describe("In-place resize of the instance pods", func() {
 				},
 			},
 			Status: apiv1.ClusterStatus{
-				Image:          "postgres:13.11",
+				Image:          "postgres:19.0",
 				CurrentPrimary: "cluster-resize-1",
 				TargetPrimary:  "cluster-resize-1",
 			},

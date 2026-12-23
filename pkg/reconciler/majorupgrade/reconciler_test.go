@@ -314,9 +314,9 @@ var _ = Describe("Major upgrade rollback handling", func() {
 			Expect(updatedCluster.Status.Image).To(Equal(expectedImage))
 		},
 		Entry("reverted to previous major version",
-			"postgres:15", "postgres:16", "postgres:15", 15, "postgres:15"),
+			"postgres:18", "postgres:19", "postgres:18", 18, "postgres:18"),
 		Entry("changed to same-major image during upgrade",
-			"postgres:16.1", "postgres:17", "postgres:16.0", 16, "postgres:16.0"),
+			"postgres:18.7", "postgres:19", "postgres:18.6", 18, "postgres:18.6"),
 	)
 
 	It("clears TargetPGDataImageInfo when rolling back after the Job exists", func(ctx SpecContext) {

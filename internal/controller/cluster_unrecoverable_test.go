@@ -401,7 +401,7 @@ var _ = Describe("Unrecoverable replicas", func() {
 		cluster := &apiv1.Cluster{
 			ObjectMeta: metav1.ObjectMeta{Name: "cluster-example", Namespace: "default"},
 			Spec: apiv1.ClusterSpec{
-				ImageName: "postgres:17.2",
+				ImageName: "postgres:19.0",
 				Instances: 1,
 			},
 			Status: apiv1.ClusterStatus{

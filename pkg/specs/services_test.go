@@ -38,7 +38,7 @@ var _ = Describe("Services specification", func() {
 			Name: "clusterName",
 		},
 		Spec: apiv1.ClusterSpec{
-			ImageName: "postgres:18.0",
+			ImageName: "postgres:19.0",
 		},
 	}
 	expectedPort := corev1.ServicePort{
@@ -53,7 +53,7 @@ var _ = Describe("Services specification", func() {
 		utils.ClusterLabelName:                cluster.Name,
 		utils.KubernetesAppLabelName:          utils.AppName,
 		utils.KubernetesAppInstanceLabelName:  cluster.Name,
-		utils.KubernetesAppVersionLabelName:   "18",
+		utils.KubernetesAppVersionLabelName:   "19",
 		utils.KubernetesAppComponentLabelName: utils.DatabaseComponentName,
 		utils.KubernetesAppManagedByLabelName: utils.ManagerName,
 	}

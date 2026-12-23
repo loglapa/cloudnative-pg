@@ -71,7 +71,7 @@ var _ = Describe("WAL snapshot skipping", func() {
 		cluster = &apiv1.Cluster{
 			ObjectMeta: metav1.ObjectMeta{Namespace: namespace, Name: clusterName},
 			Spec: apiv1.ClusterSpec{
-				ImageName: "postgres:18.0",
+				ImageName: "postgres:19.0",
 				Backup: &apiv1.BackupConfiguration{
 					VolumeSnapshot: &apiv1.VolumeSnapshotConfiguration{
 						ClassName: "csi-hostpath-snapclass",
@@ -83,7 +83,7 @@ var _ = Describe("WAL snapshot skipping", func() {
 		backup = &apiv1.Backup{
 			ObjectMeta: metav1.ObjectMeta{Namespace: namespace, Name: backupName},
 			Spec:       apiv1.BackupSpec{Method: apiv1.BackupMethodVolumeSnapshot},
-			Status:     apiv1.BackupStatus{MajorVersion: 18},
+			Status:     apiv1.BackupStatus{MajorVersion: 19},
 		}
 		targetPod = &corev1.Pod{
 			ObjectMeta: metav1.ObjectMeta{Namespace: namespace, Name: clusterName + "-1"},

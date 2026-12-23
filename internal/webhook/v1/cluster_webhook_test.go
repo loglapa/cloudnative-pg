@@ -457,7 +457,7 @@ var _ = Describe("Image name validation", func() {
 	It("doesn't complain if the tag is valid", func() {
 		cluster := &apiv1.Cluster{
 			Spec: apiv1.ClusterSpec{
-				ImageName: "postgres:10.4",
+				ImageName: "postgres:19.0",
 			},
 		}
 		Expect(v.validateImageName(cluster)).To(BeEmpty())
@@ -466,7 +466,7 @@ var _ = Describe("Image name validation", func() {
 	It("doesn't complain if the tag is valid", func() {
 		cluster := &apiv1.Cluster{
 			Spec: apiv1.ClusterSpec{
-				ImageName: "postgres:14.4-1",
+				ImageName: "postgres:18.7-1",
 			},
 		}
 		Expect(v.validateImageName(cluster)).To(BeEmpty())
@@ -475,7 +475,7 @@ var _ = Describe("Image name validation", func() {
 	It("doesn't complain if the tag is valid and has sha", func() {
 		cluster := &apiv1.Cluster{
 			Spec: apiv1.ClusterSpec{
-				ImageName: "postgres:10.4@sha256:cff94de382ca538861622bbe84cfe03f44f307a9846a5c5eda672cf4dc692866",
+				ImageName: "postgres:19.0@sha256:cff94de382ca538861622bbe84cfe03f44f307a9846a5c5eda672cf4dc692866",
 			},
 		}
 		Expect(v.validateImageName(cluster)).To(BeEmpty())
@@ -1154,13 +1154,13 @@ var _ = Describe("configuration change validation", func() {
 	It("complains when changing image and settings simultaneously if PrimaryUpdateMethodSwitchover", func() {
 		clusterOld := &apiv1.Cluster{
 			Spec: apiv1.ClusterSpec{
-				ImageName: "postgres:10.4",
+				ImageName: "postgres:18.6",
 			},
 		}
 		clusterNew := &apiv1.Cluster{
 			Spec: apiv1.ClusterSpec{
 				PrimaryUpdateMethod: apiv1.PrimaryUpdateMethodSwitchover,
-				ImageName:           "postgres:10.5",
+				ImageName:           "postgres:18.7",
 				PostgresConfiguration: apiv1.PostgresConfiguration{
 					Parameters: map[string]string{
 						"shared_buffers": "4G",
@@ -1293,19 +1293,19 @@ var _ = Describe("validate image name change", func() {
 		It("complains if it can't upgrade between mayor versions", func() {
 			clusterOld := &apiv1.Cluster{
 				Spec: apiv1.ClusterSpec{
-					ImageName: "postgres:17.0",
+					ImageName: "postgres:19.0",
 				},
 				Status: apiv1.ClusterStatus{
 					Image: "test",
 					PGDataImageInfo: &apiv1.ImageInfo{
-						Image:        "postgres:17.0",
-						MajorVersion: 17,
+						Image:        "postgres:19.0",
+						MajorVersion: 19,
 					},
 				},
 			}
 			clusterNew := &apiv1.Cluster{
 				Spec: apiv1.ClusterSpec{
-					ImageName: "postgres:16.0",
+					ImageName: "postgres:18.7",
 				},
 			}
 			Expect(v.validateImageChange(clusterNew, clusterOld)).To(HaveLen(1))
@@ -1314,19 +1314,19 @@ var _ = Describe("validate image name change", func() {
 		It("doesn't complain if image change is valid", func() {
 			clusterOld := &apiv1.Cluster{
 				Spec: apiv1.ClusterSpec{
-					ImageName: "postgres:17.1",
+					ImageName: "postgres:18.7",
 				},
 				Status: apiv1.ClusterStatus{
 					Image: "test",
 					PGDataImageInfo: &apiv1.ImageInfo{
-						Image:        "postgres:17.1",
-						MajorVersion: 17,
+						Image:        "postgres:18.7",
+						MajorVersion: 18,
 					},
 				},
 			}
 			clusterNew := &apiv1.Cluster{
 				Spec: apiv1.ClusterSpec{
-					ImageName: "postgres:17.0",
+					ImageName: "postgres:18.6",
 				},
 			}
 			Expect(v.validateImageChange(clusterNew, clusterOld)).To(BeEmpty())
@@ -1341,14 +1341,14 @@ var _ = Describe("validate image name change", func() {
 							Name: "test",
 							Kind: "ImageCatalog",
 						},
-						Major: 16,
+						Major: 19,
 					},
 				},
 				Status: apiv1.ClusterStatus{
 					Image: "test",
 					PGDataImageInfo: &apiv1.ImageInfo{
 						Image:        "test",
-						MajorVersion: 16,
+						MajorVersion: 19,
 					},
 				},
 			}
@@ -1359,7 +1359,7 @@ var _ = Describe("validate image name change", func() {
 							Name: "test",
 							Kind: "ImageCatalog",
 						},
-						Major: 15,
+						Major: 18,
 					},
 				},
 			}
@@ -1370,13 +1370,13 @@ var _ = Describe("validate image name change", func() {
 		It("doesn't complain when the major is the same", func() {
 			clusterOld := &apiv1.Cluster{
 				Spec: apiv1.ClusterSpec{
-					ImageName: "postgres:16.1",
+					ImageName: "postgres:19.0",
 				},
 				Status: apiv1.ClusterStatus{
 					Image: "test",
 					PGDataImageInfo: &apiv1.ImageInfo{
-						Image:        "postgres:16.1",
-						MajorVersion: 16,
+						Image:        "postgres:19.0",
+						MajorVersion: 19,
 					},
 				},
 			}
@@ -1387,7 +1387,7 @@ var _ = Describe("validate image name change", func() {
 							Name: "test",
 							Kind: "ImageCatalog",
 						},
-						Major: 16,
+						Major: 19,
 					},
 				},
 			}
@@ -1396,13 +1396,13 @@ var _ = Describe("validate image name change", func() {
 		It("complains on major downgrades", func() {
 			clusterOld := &apiv1.Cluster{
 				Spec: apiv1.ClusterSpec{
-					ImageName: "postgres:17.1",
+					ImageName: "postgres:19.0",
 				},
 				Status: apiv1.ClusterStatus{
-					Image: "postgres:17.1",
+					Image: "postgres:19.0",
 					PGDataImageInfo: &apiv1.ImageInfo{
-						Image:        "postgres:17.1",
-						MajorVersion: 17,
+						Image:        "postgres:19.0",
+						MajorVersion: 19,
 					},
 				},
 			}
@@ -1413,7 +1413,7 @@ var _ = Describe("validate image name change", func() {
 							Name: "test",
 							Kind: "ImageCatalog",
 						},
-						Major: 16,
+						Major: 18,
 					},
 				},
 			}
@@ -1439,7 +1439,7 @@ var _ = Describe("validate image name change", func() {
 							Name: "test",
 							Kind: "ImageCatalog",
 						},
-						Major: 16,
+						Major: 18,
 					},
 				},
 			}
@@ -1476,20 +1476,20 @@ var _ = Describe("validate image name change", func() {
 							Name: "test",
 							Kind: "ImageCatalog",
 						},
-						Major: 17,
+						Major: 18,
 					},
 				},
 				Status: apiv1.ClusterStatus{
 					Image: "test",
 					PGDataImageInfo: &apiv1.ImageInfo{
 						Image:        "test",
-						MajorVersion: 17,
+						MajorVersion: 18,
 					},
 				},
 			}
 			clusterNew := &apiv1.Cluster{
 				Spec: apiv1.ClusterSpec{
-					ImageName: "postgres:17.1",
+					ImageName: "postgres:18.7",
 				},
 			}
 			Expect(v.validateImageChange(clusterNew, clusterOld)).To(BeEmpty())
@@ -1502,20 +1502,20 @@ var _ = Describe("validate image name change", func() {
 							Name: "test",
 							Kind: "ImageCatalog",
 						},
-						Major: 17,
+						Major: 19,
 					},
 				},
 				Status: apiv1.ClusterStatus{
 					Image: "test",
 					PGDataImageInfo: &apiv1.ImageInfo{
 						Image:        "test",
-						MajorVersion: 17,
+						MajorVersion: 19,
 					},
 				},
 			}
 			clusterNew := &apiv1.Cluster{
 				Spec: apiv1.ClusterSpec{
-					ImageName: "postgres:16.1",
+					ImageName: "postgres:18.7",
 				},
 			}
 			Expect(v.validateImageChange(clusterNew, clusterOld)).To(HaveLen(1))

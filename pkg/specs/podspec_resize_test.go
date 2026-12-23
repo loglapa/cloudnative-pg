@@ -58,7 +58,7 @@ var _ = Describe("ResizePod", func() {
 	makeSpec := func(resources corev1.ResourceRequirements) *corev1.PodSpec {
 		return &corev1.PodSpec{
 			Containers: []corev1.Container{
-				{Name: PostgresContainerName, Image: "postgres:17.0", Resources: resources},
+				{Name: PostgresContainerName, Image: "postgres:19.0", Resources: resources},
 			},
 		}
 	}

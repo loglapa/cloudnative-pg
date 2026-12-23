@@ -67,7 +67,7 @@ var _ = Describe("Cluster image detection", func() {
 				Namespace: "default",
 			},
 			Spec: apiv1.ClusterSpec{
-				ImageName: "postgres:15.2",
+				ImageName: "postgres:19.0",
 			},
 		}
 		r := newFakeReconcilerFor(cluster, nil)
@@ -76,9 +76,9 @@ var _ = Describe("Cluster image detection", func() {
 		Expect(err).Error().ShouldNot(HaveOccurred())
 		Expect(result).To(BeNil())
 
-		Expect(cluster.Status.Image).To(Equal("postgres:15.2"))
-		Expect(cluster.Status.PGDataImageInfo.Image).To(Equal("postgres:15.2"))
-		Expect(cluster.Status.PGDataImageInfo.MajorVersion).To(Equal(15))
+		Expect(cluster.Status.Image).To(Equal("postgres:19.0"))
+		Expect(cluster.Status.PGDataImageInfo.Image).To(Equal("postgres:19.0"))
+		Expect(cluster.Status.PGDataImageInfo.MajorVersion).To(Equal(19))
 	})
 
 	It("gets the image from an image catalog", func(ctx SpecContext) {
@@ -97,7 +97,7 @@ var _ = Describe("Cluster image detection", func() {
 						Kind:     "ImageCatalog",
 						APIGroup: &apiv1.SchemeGroupVersion.Group,
 					},
-					Major: 15,
+					Major: 19,
 				},
 			},
 		}
@@ -109,8 +109,8 @@ var _ = Describe("Cluster image detection", func() {
 			Spec: apiv1.ImageCatalogSpec{
 				Images: []apiv1.CatalogImage{
 					{
-						Image: "postgres:15.2",
-						Major: 15,
+						Image: "postgres:19.0",
+						Major: 19,
 					},
 				},
 			},
@@ -121,9 +121,9 @@ var _ = Describe("Cluster image detection", func() {
 		Expect(err).Error().ShouldNot(HaveOccurred())
 		Expect(result).To(BeNil())
 
-		Expect(cluster.Status.Image).To(Equal("postgres:15.2"))
-		Expect(cluster.Status.PGDataImageInfo.Image).To(Equal("postgres:15.2"))
-		Expect(cluster.Status.PGDataImageInfo.MajorVersion).To(Equal(15))
+		Expect(cluster.Status.Image).To(Equal("postgres:19.0"))
+		Expect(cluster.Status.PGDataImageInfo.Image).To(Equal("postgres:19.0"))
+		Expect(cluster.Status.PGDataImageInfo.MajorVersion).To(Equal(19))
 	})
 
 	It("gets the name from the image catalog, but the catalog is incomplete", func(ctx SpecContext) {
@@ -143,7 +143,7 @@ var _ = Describe("Cluster image detection", func() {
 						Kind:     "ImageCatalog",
 						APIGroup: &apiv1.SchemeGroupVersion.Group,
 					},
-					Major: 15,
+					Major: 19,
 				},
 			},
 		}
@@ -155,8 +155,8 @@ var _ = Describe("Cluster image detection", func() {
 			Spec: apiv1.ImageCatalogSpec{
 				Images: []apiv1.CatalogImage{
 					{
-						Image: "postgres:17.4",
-						Major: 17,
+						Image: "postgres:18.7",
+						Major: 18,
 					},
 				},
 			},
@@ -177,13 +177,13 @@ var _ = Describe("Cluster image detection", func() {
 				Namespace: "default",
 			},
 			Spec: apiv1.ClusterSpec{
-				ImageName: "postgres:15.2",
+				ImageName: "postgres:18.7",
 			},
 			Status: apiv1.ClusterStatus{
-				Image: "postgres:16.2",
+				Image: "postgres:19.0",
 				PGDataImageInfo: &apiv1.ImageInfo{
-					Image:        "postgres:16.2",
-					MajorVersion: 16,
+					Image:        "postgres:19.0",
+					MajorVersion: 19,
 				},
 			},
 		}
@@ -192,10 +192,10 @@ var _ = Describe("Cluster image detection", func() {
 
 		result, err := r.reconcileImage(ctx, cluster)
 		Expect(err).Error().Should(HaveOccurred())
-		Expect(err).Error().Should(MatchError("cannot downgrade the PostgreSQL major version from 16 to 15"))
+		Expect(err).Error().Should(MatchError("cannot downgrade the PostgreSQL major version from 19 to 18"))
 		Expect(result).To(BeNil())
 
-		Expect(cluster.Status.Image).To(Equal("postgres:16.2"))
+		Expect(cluster.Status.Image).To(Equal("postgres:19.0"))
 	})
 
 	It("process major version upgrades", func(ctx SpecContext) {
@@ -205,13 +205,13 @@ var _ = Describe("Cluster image detection", func() {
 				Namespace: "default",
 			},
 			Spec: apiv1.ClusterSpec{
-				ImageName: "postgres:17.2",
+				ImageName: "postgres:19.0",
 			},
 			Status: apiv1.ClusterStatus{
-				Image: "postgres:16.2",
+				Image: "postgres:18.7",
 				PGDataImageInfo: &apiv1.ImageInfo{
-					Image:        "postgres:16.2",
-					MajorVersion: 16,
+					Image:        "postgres:18.7",
+					MajorVersion: 18,
 				},
 			},
 		}
@@ -222,9 +222,9 @@ var _ = Describe("Cluster image detection", func() {
 		Expect(err).Error().ShouldNot(HaveOccurred())
 		Expect(result).To(BeNil())
 
-		Expect(cluster.Status.Image).To(Equal("postgres:17.2"))
-		Expect(cluster.Status.PGDataImageInfo.Image).To(Equal("postgres:16.2"))
-		Expect(cluster.Status.PGDataImageInfo.MajorVersion).To(Equal(16))
+		Expect(cluster.Status.Image).To(Equal("postgres:19.0"))
+		Expect(cluster.Status.PGDataImageInfo.Image).To(Equal("postgres:18.7"))
+		Expect(cluster.Status.PGDataImageInfo.MajorVersion).To(Equal(18))
 	})
 })
 
@@ -242,7 +242,7 @@ var _ = Describe("Cluster image detection with errors", func() {
 						Kind:     "ImageCatalog",
 						APIGroup: &apiv1.SchemeGroupVersion.Group,
 					},
-					Major: 15,
+					Major: 19,
 				},
 			},
 		}
@@ -304,8 +304,8 @@ var _ = Describe("Cluster with container image extensions", func() {
 			Spec: apiv1.ImageCatalogSpec{
 				Images: []apiv1.CatalogImage{
 					{
-						Image:      "postgres:15.2",
-						Major:      15,
+						Image:      "postgres:19.0",
+						Major:      19,
 						Extensions: extensionsConfig,
 					},
 				},
@@ -320,7 +320,7 @@ var _ = Describe("Cluster with container image extensions", func() {
 				Namespace: "default",
 			},
 			Spec: apiv1.ClusterSpec{
-				ImageName: "postgres:15.2",
+				ImageName: "postgres:19.0",
 			},
 		}
 		r := newFakeReconcilerFor(cluster, nil)
@@ -337,7 +337,7 @@ var _ = Describe("Cluster with container image extensions", func() {
 				Namespace: "default",
 			},
 			Spec: apiv1.ClusterSpec{
-				ImageName: "postgres:15.2",
+				ImageName: "postgres:19.0",
 				PostgresConfiguration: apiv1.PostgresConfiguration{
 					Extensions: extensionsConfig,
 				},
@@ -370,7 +370,7 @@ var _ = Describe("Cluster with container image extensions", func() {
 						Kind:     "ImageCatalog",
 						APIGroup: &apiv1.SchemeGroupVersion.Group,
 					},
-					Major: 15,
+					Major: 19,
 				},
 			},
 		}
@@ -407,7 +407,7 @@ var _ = Describe("Cluster with container image extensions", func() {
 						Kind:     "ImageCatalog",
 						APIGroup: &apiv1.SchemeGroupVersion.Group,
 					},
-					Major: 15,
+					Major: 19,
 				},
 			},
 		}
@@ -445,7 +445,7 @@ var _ = Describe("Cluster with container image extensions", func() {
 						Kind:     "ImageCatalog",
 						APIGroup: &apiv1.SchemeGroupVersion.Group,
 					},
-					Major: 15,
+					Major: 19,
 				},
 			},
 		}
@@ -471,7 +471,7 @@ var _ = Describe("Cluster with container image extensions", func() {
 						Kind:     "ImageCatalog",
 						APIGroup: &apiv1.SchemeGroupVersion.Group,
 					},
-					Major: 15,
+					Major: 19,
 				},
 			},
 		}
@@ -503,7 +503,7 @@ var _ = Describe("Cluster with container image extensions", func() {
 						Kind:     "ImageCatalog",
 						APIGroup: &apiv1.SchemeGroupVersion.Group,
 					},
-					Major: 15,
+					Major: 19,
 				},
 			},
 		}
@@ -535,7 +535,7 @@ var _ = Describe("Cluster with container image extensions", func() {
 						Kind:     "ImageCatalog",
 						APIGroup: &apiv1.SchemeGroupVersion.Group,
 					},
-					Major: 15,
+					Major: 19,
 				},
 			},
 		}
@@ -567,7 +567,7 @@ var _ = Describe("Cluster with container image extensions", func() {
 						Kind:     "ImageCatalog",
 						APIGroup: &apiv1.SchemeGroupVersion.Group,
 					},
-					Major: 15,
+					Major: 19,
 				},
 			},
 		}

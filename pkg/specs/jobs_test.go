@@ -128,14 +128,14 @@ var _ = Describe("Job created via InitDB", func() {
 			initdbFlags := jobCommand[slices.Index(jobCommand, "--initdb-flags")+1]
 			Expect(initdbFlags).ShouldNot(ContainSubstring("--data-checksums"))
 		},
-		Entry("on PostgreSQL 17", "postgres:17.0"),
-		Entry("on PostgreSQL 18", "postgres:18.0"),
+		Entry("on PostgreSQL 17", "postgres:17.12"),
+		Entry("on PostgreSQL 18", "postgres:18.7"),
 	)
 
 	It("does not set --data-checksums or --no-data-checksums when dataChecksums is true on PostgreSQL 18+", func() {
 		cluster := apiv1.Cluster{
 			Spec: apiv1.ClusterSpec{
-				ImageName: "postgres:18.0",
+				ImageName: "postgres:18.7",
 				Bootstrap: &apiv1.BootstrapConfiguration{
 					InitDB: &apiv1.BootstrapInitDB{
 						DataChecksums: ptr.To(true),
@@ -152,7 +152,7 @@ var _ = Describe("Job created via InitDB", func() {
 	It("sets --no-data-checksums when dataChecksums is false on PostgreSQL 18+", func() {
 		cluster := apiv1.Cluster{
 			Spec: apiv1.ClusterSpec{
-				ImageName: "postgres:18.0",
+				ImageName: "postgres:18.7",
 				Bootstrap: &apiv1.BootstrapConfiguration{
 					InitDB: &apiv1.BootstrapInitDB{
 						DataChecksums: ptr.To(false),
@@ -169,7 +169,7 @@ var _ = Describe("Job created via InitDB", func() {
 	It("sets --data-checksums when dataChecksums is true on PostgreSQL versions before 18", func() {
 		cluster := apiv1.Cluster{
 			Spec: apiv1.ClusterSpec{
-				ImageName: "postgres:17.0",
+				ImageName: "postgres:17.12",
 				Bootstrap: &apiv1.BootstrapConfiguration{
 					InitDB: &apiv1.BootstrapInitDB{
 						DataChecksums: ptr.To(true),
@@ -188,7 +188,7 @@ var _ = Describe("Job created via InitDB", func() {
 		func() {
 			cluster := apiv1.Cluster{
 				Spec: apiv1.ClusterSpec{
-					ImageName: "postgres:17.0",
+					ImageName: "postgres:17.12",
 					Bootstrap: &apiv1.BootstrapConfiguration{
 						InitDB: &apiv1.BootstrapInitDB{
 							DataChecksums: ptr.To(false),
@@ -209,7 +209,7 @@ var _ = Describe("Job created via InitDB", func() {
 				Name: "cluster",
 			},
 			Spec: apiv1.ClusterSpec{
-				ImageName: "postgres:18.0",
+				ImageName: "postgres:18.7",
 				Bootstrap: &apiv1.BootstrapConfiguration{
 					InitDB: &apiv1.BootstrapInitDB{
 						PostInitSQL:            []string{"testPostInitSql"},
